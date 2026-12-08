@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jolly-roger.js demo</title>
+<script>
+// Demo only: copy query-string settings into JOLLY_ROGER_OPTIONS, for example
+// index.html?payload=surprise
+(function () {
+	var q = new URLSearchParams(location.search), o = {};
+	q.forEach(function (value, key) { o[key] = value; });
+	window.JOLLY_ROGER_OPTIONS = o;
+}());
+</script>
+<script src="jolly-roger.js"></script>
+<style>
+	body { margin: 0; background: #05080c; color: #cfe3f2; font: 17px/1.6 "Segoe UI", Arial, sans-serif; }
+	main { max-width: 720px; margin: 0 auto; padding: 48px 24px 96px; }
+	h1 { font: 700 32px/1.2 Consolas, "Courier New", monospace; color: #bfe9ff; }
+	h2 { font: 700 15px/1.3 Consolas, "Courier New", monospace; color: #7fb6ff; margin-top: 2.2em; letter-spacing: 1px; }
+	code, a, button { font-family: Consolas, "Courier New", monospace; }
+	a { color: #bfe9ff; }
+	ul { padding-left: 1.2em; }
+	button { font-size: 15px; font-weight: 700; color: #05080c; background: #bfe9ff; border: 0; padding: 10px 18px; cursor: pointer; }
+	small { opacity: .65; }
+</style>
+</head>
+<body>
+<main>
+	<h1>jolly-roger.js</h1>
+	<p>A page intro: a mid-1990s laptop screen where a file is loaded and uploaded, and then a skull and crossbones laughs at whoever is on the other end. ESC or a click skips.</p>
+	<p><button type="button" id="replay">RUN IT AGAIN</button></p>
+
+	<h2>TRY A VARIATION</h2>
+	<ul>
+		<li><a href="?start=gate">With sound</a> (waits for a key press first), <a href="?speed=2">double speed</a></li>
+		<li><a href="?payload=surprise&amp;target=HEAD+OFFICE">A different file and target</a></li>
+		<li><a href="?color=%2366ff88">A green skull</a></li>
+	</ul>
+
+	<h2>USE IT</h2>
+	<p>Load the script in <code>&lt;head&gt;</code> without <code>defer</code> or <code>async</code>:</p>
+	<p><code>&lt;script src="jolly-roger.js" data-once="session"&gt;&lt;/script&gt;</code></p>
+	<p>It is one file.</p>
+</main>
+<script>
+document.getElementById('replay').addEventListener('click', function () { JollyRoger.play(); });
+</script>
+</body>
+</html>

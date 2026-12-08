@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>intersect.js demo</title>
+<script>
+// Demo only: copy query-string settings into INTERSECT_OPTIONS, for example
+// index.html?name=SARAH
+(function () {
+	var q = new URLSearchParams(location.search), o = {};
+	q.forEach(function (value, key) { o[key] = value; });
+	window.INTERSECT_OPTIONS = o;
+}());
+</script>
+<script src="intersect.js"></script>
+<style>
+	body { margin: 0; background: #0b0d10; color: #cfd9e3; font: 17px/1.6 "Segoe UI", Arial, sans-serif; }
+	main { max-width: 720px; margin: 0 auto; padding: 48px 24px 96px; }
+	h1 { font: 700 32px/1.2 Consolas, "Courier New", monospace; color: #7dffa3; }
+	h2 { font: 700 15px/1.3 Consolas, "Courier New", monospace; color: #ff6b6b; margin-top: 2.2em; letter-spacing: 1px; }
+	code, a, button { font-family: Consolas, "Courier New", monospace; }
+	a { color: #7dffa3; }
+	ul { padding-left: 1.2em; }
+	button { font-size: 15px; font-weight: 700; color: #0b0d10; background: #7dffa3; border: 0; padding: 10px 18px; cursor: pointer; }
+	small { opacity: .65; }
+</style>
+</head>
+<body>
+<main>
+	<h1>intersect.js</h1>
+	<p>A page intro: a message with one name on it, a text adventure that wants one answer, and then a wall of pictures changing faster and faster while a bar reads UPLOADING, until everything goes white. ESC or a click skips.</p>
+	<p><button type="button" id="replay">RUN IT AGAIN</button></p>
+
+	<h2>TRY A VARIATION</h2>
+	<ul>
+		<li><a href="?start=gate">With sound</a> (waits for a key press first), <a href="?speed=2">double speed</a></li>
+		<li><a href="?name=SARAH&amp;from=CASEY">Different names</a></li>
+		<li><a href="?images=../WOPR/media/wopr-hero.png|../skyfall/media/breach-hero.png|../hackers/media/gibson-hero.png">Mix in three pictures</a></li>
+		<li><a href="?sheet=none">Without the picture sheet</a> (pictures drawn by the script instead)</li>
+	</ul>
+
+	<h2>USE IT</h2>
+	<p>Load the script in <code>&lt;head&gt;</code> without <code>defer</code> or <code>async</code>:</p>
+	<p><code>&lt;script src="intersect.js" data-once="session"&gt;&lt;/script&gt;</code></p>
+	<p>Keep <code>archive.jpg</code> in the same folder as the script. It is one image holding all 24 pictures. The picture wall changes quickly; visitors whose system asks for reduced motion get a slow, steady wall instead.</p>
+</main>
+<script>
+document.getElementById('replay').addEventListener('click', function () { Intersect.play(); });
+</script>
+</body>
+</html>

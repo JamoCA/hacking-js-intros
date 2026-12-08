@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sixty-seconds.js demo</title>
+<script>
+// Demo only: copy query-string settings into SIXTY_SECONDS_OPTIONS, for example
+// index.html?org=MY+SITE
+(function () {
+	var q = new URLSearchParams(location.search), o = {};
+	q.forEach(function (value, key) { o[key] = value; });
+	window.SIXTY_SECONDS_OPTIONS = o;
+}());
+</script>
+<script src="sixty-seconds.js"></script>
+<style>
+	body { margin: 0; background: #01030a; color: #b9d4f5; font: 17px/1.6 "Segoe UI", Arial, sans-serif; }
+	main { max-width: 720px; margin: 0 auto; padding: 48px 24px 96px; }
+	h1 { font: 700 32px/1.2 Consolas, "Courier New", monospace; color: #2f8dff; }
+	h2 { font: 700 15px/1.3 Consolas, "Courier New", monospace; color: #48ff5e; margin-top: 2.2em; letter-spacing: 1px; }
+	code, a, button { font-family: Consolas, "Courier New", monospace; }
+	a { color: #2f8dff; }
+	ul { padding-left: 1.2em; }
+	button { font-size: 15px; font-weight: 700; color: #01030a; background: #2f8dff; border: 0; padding: 10px 18px; cursor: pointer; }
+	small { opacity: .65; }
+</style>
+</head>
+<body>
+<main>
+	<h1>sixty-seconds.js</h1>
+	<p>A page intro: glowing blue type, a clock counting down from sixty, a compiler window, a wall of account names, refused passwords, and ACCESS GRANTED with a second or two to spare. ESC or a click skips.</p>
+	<p><button type="button" id="replay">RUN IT AGAIN</button></p>
+
+	<h2>TRY A VARIATION</h2>
+	<ul>
+		<li><a href="?start=gate">With sound</a> (waits for a key press first), <a href="?speed=2">double speed</a></li>
+		<li><a href="?org=MY+SITE&amp;result=COME+ON+IN">A different system and last line</a></li>
+		<li><a href="?color=%23ff9a2f">Amber type</a></li>
+	</ul>
+
+	<h2>USE IT</h2>
+	<p>Load the script in <code>&lt;head&gt;</code> without <code>defer</code> or <code>async</code>:</p>
+	<p><code>&lt;script src="sixty-seconds.js" data-once="session"&gt;&lt;/script&gt;</code></p>
+	<p>It is one file.</p>
+</main>
+<script>
+document.getElementById('replay').addEventListener('click', function () { SixtySeconds.play(); });
+</script>
+</body>
+</html>

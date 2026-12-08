@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fire-sale.js demo</title>
+<script>
+// Demo only: copy query-string settings into FIRE_SALE_OPTIONS, for example
+// index.html?region=NORTH+SECTOR
+(function () {
+	var q = new URLSearchParams(location.search), o = {};
+	q.forEach(function (value, key) { o[key] = value; });
+	window.FIRE_SALE_OPTIONS = o;
+}());
+</script>
+<script src="fire-sale.js"></script>
+<style>
+	body { margin: 0; background: #02090d; color: #bfe6ee; font: 17px/1.6 "Segoe UI", Arial, sans-serif; }
+	main { max-width: 720px; margin: 0 auto; padding: 48px 24px 96px; }
+	h1 { font: 700 32px/1.2 Consolas, "Courier New", monospace; color: #8fd8e8; }
+	h2 { font: 700 15px/1.3 Consolas, "Courier New", monospace; color: #d8483c; margin-top: 2.2em; letter-spacing: 1px; }
+	code, a, button { font-family: Consolas, "Courier New", monospace; }
+	a { color: #8fd8e8; }
+	ul { padding-left: 1.2em; }
+	button { font-size: 15px; font-weight: 700; color: #02090d; background: #8fd8e8; border: 0; padding: 10px 18px; cursor: pointer; }
+	small { opacity: .65; }
+</style>
+</head>
+<body>
+<main>
+	<h1>fire-sale.js</h1>
+	<p>A page intro: a dark teal control board runs three stages, transportation, finance and telecom, then utilities, while the map turns from green to red and then goes dark. ESC or a click skips.</p>
+	<p><button type="button" id="replay">RUN IT AGAIN</button></p>
+
+	<h2>TRY A VARIATION</h2>
+	<ul>
+		<li><a href="?start=gate">With sound</a> (waits for a key press first), <a href="?speed=2">double speed</a></li>
+		<li><a href="?region=NORTH+SECTOR&amp;title=CLEARANCE+EVENT">A different region and title</a></li>
+		<li><a href="?message=CLOSED+FOR+MAINTENANCE">A different last line</a></li>
+	</ul>
+
+	<h2>USE IT</h2>
+	<p>Load the script in <code>&lt;head&gt;</code> without <code>defer</code> or <code>async</code>:</p>
+	<p><code>&lt;script src="fire-sale.js" data-once="session"&gt;&lt;/script&gt;</code></p>
+	<p>It is one file. The map is made up and is not a real place.</p>
+</main>
+<script>
+document.getElementById('replay').addEventListener('click', function () { FireSale.play(); });
+</script>
+</body>
+</html>

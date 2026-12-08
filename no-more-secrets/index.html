@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>No More Secrets - reveal demo</title>
+	<!-- Loaded in head, no defer/async, so the page never flashes first -->
+	<script src="sneakers-reveal.js" data-toast="&lt;strong&gt;Relax, nothing was hacked.&lt;/strong&gt;&lt;br&gt;That was only the page intro." data-easter-eggs='["SETEC ASTRONOMY","TOO MANY SECRETS","NO MORE SECRETS","COOTYS RAT SEMEN","MY SOCRATES NOTE"]'></script>
+	<style>
+		* { box-sizing: border-box; }
+		body {
+			margin: 0;
+			font: 18px/1.6 system-ui, "Segoe UI", Arial, sans-serif;
+			color: #1c2430;
+			background: #f4f1ea;
+		}
+		.hero {
+			min-height: 100vh;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			padding: 8vh 8vw;
+			color: #e8f1ff;
+			background: linear-gradient( 160deg, #0b1d33 0%, #14406b 55%, #c2553a 100% );
+		}
+		.hero h1 {
+			margin: 0 0 0.3em;
+			font-size: clamp( 2.4rem, 7vw, 5.5rem );
+			line-height: 1.05;
+			letter-spacing: -0.02em;
+		}
+		.hero p { max-width: 38em; margin: 0 0 1.5em; font-size: 1.2rem; }
+		.buttons { display: flex; flex-wrap: wrap; gap: 0.75em; }
+		button, a.button {
+			font: inherit;
+			text-decoration: none;
+			padding: 0.6em 1.2em;
+			border: 2px solid #e8f1ff;
+			border-radius: 4px;
+			color: #e8f1ff;
+			background: transparent;
+			cursor: pointer;
+		}
+		button:hover, button:focus-visible, a.button:hover, a.button:focus-visible { color: #0b1d33; background: #e8f1ff; }
+		main { max-width: 44em; margin: 0 auto; padding: 4em 1.5em 8em; }
+		h2 { margin-top: 2.5em; }
+		code { background: #e4dfd3; padding: 0.1em 0.35em; border-radius: 3px; }
+	</style>
+</head>
+<body>
+	<section class="hero">
+		<h1>Too many secrets.</h1>
+		<p>This is the page that was underneath the whole time. The random characters filled a black screen, then dropped out one by one until you could see it.</p>
+		<div class="buttons">
+			<button type="button" data-replay="tiles">Replay (tiles)</button>
+			<button type="button" data-replay="float">Replay (float, film style)</button>
+			<a class="button" href="https://github.com/JamoCA/sneakers-reveal-js">View on GitHub</a>
+		</div>
+	</section>
+	<main>
+		<h2>What just happened</h2>
+		<p>Scrolling was blocked while the characters were on screen. Pressing a key, clicking, tapping, or trying to scroll during the fill starts the reveal early. A key, click, or tap during the reveal finishes it at once.</p>
+		<h2>Reduced motion</h2>
+		<p>If your system has reduced motion turned on, none of that happened and the buttons above do nothing. The script exits before it draws anything.</p>
+		<h2>Using it</h2>
+		<p>Add <code>&lt;script src="sneakers-reveal.js"&gt;&lt;/script&gt;</code> to the page head. Settings go on the script tag as data attributes, for example <code>data-columns="64"</code> or <code>data-style="float"</code>. The full list of settings, along with the script itself, is on GitHub at <a href="https://github.com/JamoCA/sneakers-reveal-js">JamoCA/sneakers-reveal-js</a>.</p>
+		<h2>Filler, so the page scrolls</h2>
+		<p>Cryptography systems are based on mathematical problems so complex they cannot be solved without a key. This paragraph has no key and solves nothing. It is only here to make the page tall.</p>
+		<p>Scroll back up and use a replay button to compare the two styles. The float style looks best over the dark hero, which is why the tiles style is the default for ordinary pages.</p>
+	</main>
+	<script>
+		document.querySelectorAll( "[data-replay]" ).forEach( function( button ) {
+			button.addEventListener( "click", function() {
+				button.blur();
+				window.SneakersReveal.run( { style: button.getAttribute( "data-replay" ) } );
+			} );
+		} );
+	</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Reference clips and research material. Copyrighted, never commit.
+inspiration/
+
+# Someone else's GPL project, kept locally for reference only.
+no-more-secrets/no-more-secrets-master/
+
+# Notes to self
+*-PRIVATE.md
+GITHUB-POSTING.md
+
+# Leftovers
+__pycache__/
+*.pyc
+.claude/
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scrape.js demo</title>
+<script>
+// Demo only: copy query-string settings into SCRAPE_OPTIONS, for example
+// index.html?blog=mylog
+(function () {
+	var q = new URLSearchParams(location.search), o = {};
+	q.forEach(function (value, key) { o[key] = value; });
+	window.SCRAPE_OPTIONS = o;
+}());
+</script>
+<script src="scrape.js"></script>
+<style>
+	body { margin: 0; background: #59636e; color: #f1f3f5; font: 17px/1.6 "Segoe UI", Arial, sans-serif; }
+	main { max-width: 720px; margin: 0 auto; padding: 48px 24px 96px; }
+	h1 { font: 700 32px/1.2 Consolas, "Courier New", monospace; color: #ffd9a6; }
+	h2 { font: 700 15px/1.3 Consolas, "Courier New", monospace; color: #ffffff; margin-top: 2.2em; letter-spacing: 1px; }
+	code, a, button { font-family: Consolas, "Courier New", monospace; }
+	a { color: #ffd9a6; }
+	ul { padding-left: 1.2em; }
+	button { font-size: 15px; font-weight: 700; color: #59636e; background: #ffd9a6; border: 0; padding: 10px 18px; cursor: pointer; }
+	small { opacity: .65; }
+</style>
+</head>
+<body>
+<main>
+	<h1>scrape.js</h1>
+	<p>A page intro: one long night at a dorm room desk. A blog post is typed timestamp by timestamp while a terminal downloads a photo directory and a folder fills with pictures, until the hit counter takes the network down. ESC or a click skips.</p>
+	<p><button type="button" id="replay">RUN IT AGAIN</button></p>
+
+	<h2>TRY A VARIATION</h2>
+	<ul>
+		<li><a href="?start=gate">With sound</a> (waits for a key press first), <a href="?speed=2">double speed</a></li>
+		<li><a href="?blog=mylog&amp;houses=Maple|Birch">A different blog and houses</a></li>
+		<li><a href="?hits=1000000">A million hits</a></li>
+		<li><a href="?sheet=none">Without the picture sheet</a> (drawn silhouettes instead)</li>
+	</ul>
+
+	<h2>USE IT</h2>
+	<p>Load the script in <code>&lt;head&gt;</code> without <code>defer</code> or <code>async</code>:</p>
+	<p><code>&lt;script src="scrape.js" data-once="session"&gt;&lt;/script&gt;</code></p>
+	<p>Keep <code>faces.jpg</code> in the same folder as the script. It is one image holding all 24 pictures, and the people in it are not real. Nothing is downloaded from anywhere else.</p>
+</main>
+<script>
+document.getElementById('replay').addEventListener('click', function () { Scrape.play(); });
+</script>
+</body>
+</html>
